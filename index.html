@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sharma | Premium Medical Care</title>
+    <meta name="description" content="Premium, trusted care for your health. Book an instant appointment with Dr. Sharma via WhatsApp.">
+    
+    <!-- Google Fonts: Inter (Apple-like) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        glass: {
+                            100: 'rgba(255, 255, 255, 0.1)',
+                            400: 'rgba(255, 255, 255, 0.4)',
+                            700: 'rgba(255, 255, 255, 0.7)',
+                            800: 'rgba(255, 255, 255, 0.85)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Liquid Glass & Animations -->
+    <style>
+        body {
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* 1. Liquid Aurora Background Effects */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        
+        .blob-1 {
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: #a7f3d0; /* Mint */
+            animation-delay: 0s;
+        }
+        
+        .blob-2 {
+            bottom: -10%; right: -10%;
+            width: 60vw; height: 60vw;
+            background: #bae6fd; /* Soft Blue */
+            animation-delay: -5s;
+        }
+        
+        .blob-3 {
+            top: 40%; left: 40%;
+            width: 40vw; height: 40vw;
+            background: #e0e7ff; /* Soft Indigo */
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(5%, 10%) scale(1.1); }
+            66% { transform: translate(-10%, 5%) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* 2. Apple-Style Glassmorphism Utilities */
+        .apple-glass {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+        }
+
+        .apple-glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.4) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+            transition: all 0.4s ease;
+        }
+
+        .apple-glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .apple-input {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+        .apple-input:focus {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #34d399; /* Emerald 400 */
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+            outline: none;
+        }
+
+        /* 3. Text & Scroll Animations */
+        .text-gradient {
+            background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+
+        /* Floating WhatsApp Button Pulse */
+        @keyframes liquid-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .wa-btn {
+            animation: liquid-pulse 2.5s infinite cubic-bezier(0.66, 0, 0, 1);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Background Liquid Blobs -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Floating Glass Header (Apple Dynamic Island style) -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-5xl apple-glass rounded-full z-50 px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 text-white rounded-full flex items-center justify-center text-lg shadow-inner">
+                <i class="fa-solid fa-stethoscope"></i>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-slate-800">Dr. Sharma</h1>
+        </div>
+        <a href="#appointment" class="hidden md:flex bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium py-2.5 px-6 rounded-full transition-all items-center gap-2 shadow-md hover:shadow-lg">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i> Book Slot
+        </a>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="pt-36 pb-20 px-4 sm:px-6 min-h-[95vh] flex items-center relative">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            
+            <div class="text-center md:text-left reveal active">
+                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full apple-glass text-sm font-semibold text-slate-700 mb-6 border border-white">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Accepting New Patients
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 leading-[1.1] mb-6 tracking-tight">
+                    Premium Care for <br />
+                    <span class="text-gradient">Your Well-being.</span>
+                </h1>
+                
+                <p class="text-slate-600 text-lg md:text-xl mb-8 font-light max-w-lg mx-auto md:mx-0">
+                    Experience state-of-the-art medical consultation. Accurate diagnosis, compassionate care, and seamless booking.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#appointment" class="wa-btn text-white font-medium py-4 px-8 rounded-full shadow-lg transform transition hover:-translate-y-1 hover:shadow-xl flex items-center justify-center gap-3 text-lg backdrop-blur-md">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        Book via WhatsApp
+                    </a>
+                </div>
+                <p class="mt-5 text-sm text-slate-500 font-medium flex items-center justify-center md:justify-start gap-2">
+                    <i class="fa-solid fa-shield-halved text-cyan-600"></i> Instant confirmation • Safe & Secure
+                </p>
+            </div>
+            
+            <div class="relative reveal active delay-200 hidden md:block">
+                <!-- Image inside a glass frame -->
+                <div class="apple-glass p-3 rounded-[2rem] transform rotate-2 hover:rotate-0 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Sharma" class="rounded-[1.5rem] shadow-sm object-cover h-[500px] w-full">
+                </div>
+                
+                <!-- Floating Glass Badge -->
+                <div class="absolute -bottom-6 -left-6 apple-glass px-6 py-4 rounded-2xl flex items-center gap-4 animate-[float_6s_infinite_ease-in-out]">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Certified</div>
+                        <div class="font-bold text-slate-800 text-lg">Top Specialist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Trust Section (Floating Glass Panel) -->
+    <section class="relative z-20 -mt-10 mx-4 md:mx-auto max-w-4xl reveal">
+        <div class="apple-glass rounded-3xl p-2">
+            <div class="grid grid-cols-3 divide-x divide-slate-200/50">
+                <div class="text-center py-6 px-4">
+                    <div class="text-4xl font-bold text-slate-800 mb-1"><span class="counter" data-target="15">0</span>+</div>
+                    <div class="text-sm text-slate-500 font-medium">Years Experience</div>
+                </div>
+                <div class="text-center py-6 px-4">
+                    <div class="text-4xl font-bold text-slate-800 mb-1"><span class="counter" data-target="10">0</span>k+</div>
+                    <div class="text-sm text-slate-500 font-medium">Happy Patients</div>
+                </div>
+                <div class="text-center py-6 px-4">
+                    <div class="text-4xl font-bold text-slate-800 mb-1 flex justify-center items-center gap-1">
+                        4.8 <i class="fa-solid fa-star text-amber-400 text-xl"></i>
+                    </div>
+                    <div class="text-sm text-slate-500 font-medium">Patient Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Services / Treatments -->
+    <section class="py-24 px-4 sm:px-6 relative">
+        <div class="max-w-6xl mx-auto text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 tracking-tight">Specialized <span class="text-gradient">Treatments</span></h2>
+            <p class="text-slate-500 mb-14 max-w-xl mx-auto">Comprehensive, evidence-based care tailored specifically for your individual needs.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Glass Service Card 1 -->
+                <div class="apple-glass-card p-8 rounded-3xl flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-50 text-cyan-600 rounded-2xl flex items-center justify-center text-2xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-virus"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-800 text-lg">Viral Fever</h3>
+                </div>
+                
+                <!-- Glass Service Card 2 -->
+                <div class="apple-glass-card p-8 rounded-3xl flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-emerald-100 to-green-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-allergies"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-800 text-lg">Skin Issues</h3>
+                </div>
+
+                <!-- Glass Service Card 3 -->
+                <div class="apple-glass-card p-8 rounded-3xl flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-rose-100 to-red-50 text-rose-600 rounded-2xl flex items-center justify-center text-2xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-800 text-lg">BP & Diabetes</h3>
+                </div>
+
+                <!-- Glass Service Card 4 -->
+                <div class="apple-glass-card p-8 rounded-3xl flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-100 to-purple-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-800 text-lg">General Checkup</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. & 5. Glassmorphism Booking Form + Info -->
+    <section id="appointment" class="py-12 px-4 sm:px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="apple-glass rounded-[2rem] p-6 md:p-10 shadow-xl overflow-hidden relative">
+                
+                <!-- Inner decorative glow -->
+                <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-300 rounded-full mix-blend-multiply filter blur-[80px] opacity-30 -z-10 transform translate-x-1/2 -translate-y-1/2"></div>
+                
+                <div class="grid md:grid-cols-5 gap-12 relative z-10">
+                    
+                    <!-- Left: Info -->
+                    <div class="md:col-span-2 reveal">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-8 tracking-tight">Clinic Details</h2>
+                        
+                        <div class="apple-glass-card p-6 rounded-2xl mb-8 border-l-4 border-l-cyan-500">
+                            <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">Consultation Fee</h3>
+                            <p class="text-3xl font-bold text-slate-800">₹400 <span class="text-base font-normal text-slate-500">/ visit</span></p>
+                        </div>
+
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-5">
+                                <div class="w-12 h-12 bg-white/60 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm text-cyan-600 flex-shrink-0 border border-white">
+                                    <i class="fa-regular fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 text-lg">Operating Hours</h4>
+                                    <p class="text-slate-600 mt-1 leading-relaxed">Mon - Sat: 10 AM - 2 PM<br>Evening: 5 PM - 9 PM<br><span class="inline-block mt-1 py-0.5 px-2 bg-rose-100 text-rose-600 rounded text-xs font-semibold">Sunday Closed</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-5">
+                                <div class="w-12 h-12 bg-white/60 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm text-cyan-600 flex-shrink-0 border border-white">
+                                    <i class="fa-solid fa-location-dot text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 text-lg">Location</h4>
+                                    <p class="text-slate-600 mt-1 leading-relaxed">Shop No. 12, Health Square Market,<br>Main Road, City Center - 110001</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: WhatsApp Form (Apple Style) -->
+                    <div class="md:col-span-3 reveal delay-100">
+                        <div class="bg-white/40 backdrop-blur-xl p-8 rounded-3xl border border-white/60 shadow-sm">
+                            <div class="mb-8">
+                                <h3 class="text-2xl font-bold text-slate-900">Request Appointment</h3>
+                                <p class="text-slate-500 mt-1">Details will be securely formatted for WhatsApp.</p>
+                            </div>
+                            
+                            <form id="waForm" onsubmit="sendToWhatsApp(event)" class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1.5 ml-1">Patient Full Name *</label>
+                                    <input type="text" id="waName" required class="w-full px-5 py-3.5 rounded-2xl apple-input text-slate-800 placeholder-slate-400" placeholder="John Doe">
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1.5 ml-1">Age *</label>
+                                        <input type="number" id="waAge" required class="w-full px-5 py-3.5 rounded-2xl apple-input text-slate-800 placeholder-slate-400" placeholder="e.g. 25">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1.5 ml-1">Gender *</label>
+                                        <select id="waGender" required class="w-full px-5 py-3.5 rounded-2xl apple-input text-slate-800 appearance-none bg-no-repeat" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23475569%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-position: right 1.2rem top 50%; background-size: 0.65rem auto;">
+                                            <option value="" disabled selected>Select</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1.5 ml-1">Phone Number</label>
+                                    <input type="tel" id="waPhone" class="w-full px-5 py-3.5 rounded-2xl apple-input text-slate-800 placeholder-slate-400" placeholder="Optional contact number">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1.5 ml-1">Symptoms / Issue *</label>
+                                    <textarea id="waIssue" required rows="3" class="w-full px-5 py-3.5 rounded-2xl apple-input text-slate-800 placeholder-slate-400 resize-none" placeholder="Briefly describe how you're feeling..."></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full wa-btn text-white font-semibold py-4 rounded-2xl shadow-md transform transition hover:-translate-y-1 flex items-center justify-center gap-2 text-lg mt-4">
+                                    <i class="fa-brands fa-whatsapp text-2xl"></i> Continue to WhatsApp
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Testimonials (Glass Horizontal Scroll) -->
+    <section class="py-20 px-4 sm:px-6 relative">
+        <div class="max-w-6xl mx-auto reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-3 tracking-tight">Patient <span class="text-gradient">Stories</span></h2>
+                <p class="text-slate-500">Real feedback from our treated patients.</p>
+            </div>
+
+            <!-- Horizontal Snap Scroll -->
+            <div class="flex overflow-x-auto gap-6 pb-10 pt-4 snap-x snap-mandatory hide-scrollbar">
+                
+                <div class="min-w-[320px] md:min-w-[400px] apple-glass-card p-8 rounded-[2rem] snap-center shrink-0 relative">
+                    <div class="absolute -top-4 right-8 text-5xl text-cyan-200/50 opacity-50 font-serif">"</div>
+                    <div class="flex text-amber-400 text-sm mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 mb-6 leading-relaxed font-light">"The clinic is pristine and Dr. Sharma is highly attentive. The WhatsApp booking feature felt so modern and saved me hours of waiting."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center text-slate-500 font-bold">R</div>
+                        <div class="font-semibold text-slate-900">Rahul Verma</div>
+                    </div>
+                </div>
+
+                <div class="min-w-[320px] md:min-w-[400px] apple-glass-card p-8 rounded-[2rem] snap-center shrink-0 relative">
+                    <div class="absolute -top-4 right-8 text-5xl text-cyan-200/50 opacity-50 font-serif">"</div>
+                    <div class="flex text-amber-400 text-sm mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 mb-6 leading-relaxed font-light">"Exceptional care. My chronic skin issue was diagnosed accurately on the first visit. The glass-like aesthetics of the clinic match this website perfectly!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center text-slate-500 font-bold">S</div>
+                        <div class="font-semibold text-slate-900">Sneha Gupta</div>
+                    </div>
+                </div>
+
+                <div class="min-w-[320px] md:min-w-[400px] apple-glass-card p-8 rounded-[2rem] snap-center shrink-0 relative">
+                    <div class="absolute -top-4 right-8 text-5xl text-cyan-200/50 opacity-50 font-serif">"</div>
+                    <div class="flex text-amber-400 text-sm mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-slate-700 mb-6 leading-relaxed font-light">"Very smooth experience from booking to consultation. No queues, instant replies on WhatsApp. Highly recommended for busy professionals."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center text-slate-500 font-bold">A</div>
+                        <div class="font-semibold text-slate-900">Amit Singh</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Minimal Glass) -->
+    <footer class="mt-10 py-8 border-t border-white/40 apple-glass relative z-10">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Dr. Sharma Clinic</h3>
+            <p class="text-slate-500 text-sm">© 2023 Premium Care. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#appointment" class="fixed bottom-8 right-8 wa-btn text-white w-16 h-16 rounded-[2rem] flex items-center justify-center text-3xl shadow-2xl z-50 hover:scale-110 transition-transform duration-300">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Javascript -->
+    <script>
+        // 1. WhatsApp Form Handler
+        function sendToWhatsApp(e) {
+            e.preventDefault(); 
+            
+            const name = document.getElementById('waName').value.trim();
+            const age = document.getElementById('waAge').value.trim();
+            const gender = document.getElementById('waGender').value;
+            const phone = document.getElementById('waPhone').value.trim();
+            const issue = document.getElementById('waIssue').value.trim();
+
+            // REPLACE THIS NUMBER with the Doctor's actual WhatsApp number (include country code)
+            const doctorWhatsAppNumber = "919876543210"; 
+
+            let message = `Hello Doctor, I want to book an appointment.%0A%0A`;
+            message += `*Name:* ${name}%0A`;
+            message += `*Age:* ${age}%0A`;
+            message += `*Gender:* ${gender}%0A`;
+            if(phone) message += `*Phone:* ${phone}%0A`;
+            message += `*Issue:* ${issue}`;
+
+            const waURL = `https://wa.me/${doctorWhatsAppNumber}?text=${message}`;
+            window.open(waURL, '_blank');
+        }
+
+        // 2. Scroll Reveal Animation (Smooth Apple-like ease)
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(reveal => revealOnScroll.observe(reveal));
+        });
+
+        // 3. Number Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 15); // Smooth increment
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => animateCounters.observe(counter));
+    </script>
+</body>
+</html>
